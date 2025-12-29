@@ -11,6 +11,8 @@ import DocFormatPage from './DocFormatPage';
 import ReportGenPage from './ReportGenPage';
 import DwgSearchPage from './DwgSearchPage';
 import ProjectSummaryPage from './ProjectSummaryPage';
+import BiddocToolPage from './BiddocToolPage';
+import DocDiffPage from './DocDiffPage';
 // import KeyanToolPage from './KeyanToolPage';
 
 // 导出所有组件
@@ -24,6 +26,8 @@ export {
   ReportGenPage,
   DwgSearchPage,
   ProjectSummaryPage,
+  BiddocToolPage,
+  DocDiffPage,
   // KeyanToolPage
 };
 
@@ -37,5 +41,7 @@ export const TOOL_PAGES = {
   report_gen: ReportGenPage,
   dwg_search: DwgSearchPage,
   project_summary: ProjectSummaryPage,
+  doc_diff: DocDiffPage,
+  // 'biddoc-tool': BiddocToolPage,
   // 'keyan-tool': KeyanToolPage,
 };

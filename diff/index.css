@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease;
+}
+
+.mono { 
+    font-family: 'JetBrains Mono', monospace; 
+}
+
+::-webkit-scrollbar { 
+    width: 6px; 
+    height: 6px; 
+}
+
+::-webkit-scrollbar-track { 
+    background: transparent; 
+}
+
+::-webkit-scrollbar-thumb { 
+    background: #94a3b8; 
+    border-radius: 3px; 
+}
+
+.dark ::-webkit-scrollbar-thumb { 
+    background: #334155; 
+}
+
+.glow-cyan { 
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.5); 
+}
+
+@keyframes scan {
+  from { top: -10%; }
+  to { top: 110%; }
+}
+
+/* 紧凑 Markdown 样式控制 */
+.markdown-compact h1, .markdown-compact h2, .markdown-compact h3, .markdown-compact h4 {
+    font-size: 0.875rem !important; /* text-sm */
+    font-weight: 700 !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.25rem !important;
+    color: inherit;
+}
+.markdown-compact p {
+    margin-bottom: 0.5rem !important;
+    line-height: 1.5 !important;
+}
+.markdown-compact ul, .markdown-compact ol {
+    padding-left: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+    list-style-type: disc;
+}
+.markdown-compact li {
+    margin-bottom: 0.125rem !important;
+}
+.markdown-compact code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0,0,0,0.1);
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+}
+.dark .markdown-compact code {
+    background: rgba(255,255,255,0.1);
+}

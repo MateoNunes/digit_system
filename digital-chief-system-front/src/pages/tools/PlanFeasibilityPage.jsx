@@ -12,7 +12,8 @@ import { AGENT_TOOLS } from '../../constants/mockData.jsx';
 const PlanFeasibilityPage = () => {
   const tool = AGENT_TOOLS.find(t => t.id === 'plan_feasibility');
   const { user } = useOutletContext(); // 获取当前用户信息
-  const iframeSrc = user ? `http://localhost:3003?user=${user.username}` : 'http://localhost:3003';
+  // const iframeSrc = user ? `http://172.23.109.63:3003?user=${user.username}` : 'http://172.23.109.63:3003';//172.23.109.63
+  const iframeSrc = user ? `http://localhost:3003?user=${user.username}` : 'http://172.23.109.63:3003';//172.23.109.63
 
   return (
     <ToolPageTemplate tool={tool}>

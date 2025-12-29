@@ -1,0 +1,21 @@
+server {
+    listen 80;
+    
+    gzip on;
+    gzip_min_length 1k;
+    gzip_comp_level 6;
+    gzip_types text/plain text/css text/javascript application/json application/javascript application/x-javascript application/xml;
+
+    location / {
+        root   /usr/share/nginx/html;
+        index  index.html index.htm;
+        try_files $uri $uri/ /index.html;
+    }
+
+    # 接口转发
+    location /api/ {
+        # ⚠️ 这里的变量会在容器启动时被真实 IP 替换
+        # 注意：保留末尾的斜杠 /，这意味着会去除 /api 前缀转发
+        proxy_pass ${BACKEND_URL};
+    }
+}

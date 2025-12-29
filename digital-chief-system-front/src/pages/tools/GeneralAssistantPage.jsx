@@ -19,7 +19,8 @@ const GeneralAssistantPage = () => {
     <ToolPageTemplate tool={tool}>
       <div className="h-full w-full bg-slate-50/50">
         <iframe
-          src={`http://localhost:3000?user=${encodeURIComponent(username)}`}
+          src={`http://localhost:3002?user=${encodeURIComponent(username)}`}  //这里修改了！！！！！ 3000 还是 3002 172.23.109.63
+          // src={`http://172.23.109.63:3002?user=${encodeURIComponent(username)}`}
           className="w-full h-full border-none"
           title="General Assistant"
         />        

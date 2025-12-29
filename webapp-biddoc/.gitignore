@@ -1,0 +1,24 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.next
+/out
+
+# testing
+/coverage
+
+# misc
+*.log
+.env*
+!.env.example
+.DS_Store
+*.sqlite
+Thumbs.db
+yarn-error.log
+.vercel
+.nyc_output
+tmp
+node_modules

@@ -9,8 +9,8 @@ import { AGENT_TOOLS } from '../../constants/mockData.jsx';
 const ScheduleNetworkPage = () => {
   const tool = AGENT_TOOLS.find(t => t.id === 'schedule_network');
   const { user } = useOutletContext(); // 获取当前用户信息
-  const iframeSrc = user ? `http://localhost:3004?user=${user.username}` : 'http://localhost:3004';
-
+  // const iframeSrc = user ? `http://172.23.109.63:3004?user=${user.username}` : 'http://172.23.109.63:3004';//172.23.109.63
+  const iframeSrc = user ? `http://localhost:3007?user=${user.username}` : 'http://localhost:3007';
   // return (
   //   <ToolPageTemplate tool={tool}>
   //     <div className="flex gap-4 flex-row-reverse">

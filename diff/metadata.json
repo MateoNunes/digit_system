@@ -1,0 +1,5 @@
+{
+  "name": "OmniDiff AI - Industrial Content Analyzer",
+  "description": "A high-precision file comparison tool with AI-powered semantic analysis. Upload two documents to visualize differences and receive contextual explanations for every change in a sleek, industrial-tech interface.",
+  "requestFramePermissions": []
+}

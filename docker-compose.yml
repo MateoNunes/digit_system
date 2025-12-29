@@ -1,0 +1,76 @@
+version: '3'
+services:
+  # 子应用 2: 可研host.docker.internal
+  webapp-feasible:
+    image: webapp-feasible:v1
+    container_name: webapp-feasible-test
+    ports:
+      - "3003:3000"
+    # network_mode: "host"
+    environment:
+      - PORT=3003
+      - HOSTNAME=0.0.0.0
+      - NEXT_PUBLIC_API_URL=http://192.168.43.116/v1 # 记得写服务器IPhttp://192.168.43.116/v1
+      - NEXT_PUBLIC_APP_KEY=app-K3FZ596Jkufi6TQJ9KCzPfNA
+      - NEXT_PUBLIC_APP_ID=cd07cee8-5005-4552-aba4-9e7fa1bf33e0
+  webapp-conversation:
+    image: webapp-conversation:v1
+    container_name: webapp-conversation-test
+    ports:
+      - "3002:3000"
+    # network_mode: "host"
+    environment:
+      - PORT=3002
+      - HOSTNAME=0.0.0.0
+      - NEXT_PUBLIC_API_URL=http://192.168.43.116/v1 # 记得写服务器IP
+      - NEXT_PUBLIC_APP_KEY=app-VL0BMq6bFSN6OBjOL0lJlmva
+      - NEXT_PUBLIC_APP_ID=e36b2d03-2a70-452f-97ab-4914d206a3af #a413275a-62e7-4e05-83dc-9a416daf1e27
+  webapp-gantt:
+    image: newgantt:v1
+    container_name: webapp-gantt-test
+    ports:
+      - "3007:80"
+    # network_mode: "host"
+    # environment:  
+    #   - PORT=3004
+    #   - HOSTNAME=0.0.0.0
+    #   - NEXT_PUBLIC_API_URL=http://192.168.43.116/v1 # 记得写服务器IP
+    #   - NEXT_PUBLIC_APP_KEY=app-M4XnT0gVJO1HQBIl8S4wdlzs
+    #   - NEXT_PUBLIC_APP_ID=70934779-3188-4ea7-9ead-1440c229dbe5
+  webapp-docdiff:
+    image: docdiff:v4       # 确保这是你刚刚构建成功的镜像版本
+    container_name: webapp-docdiff-test
+    restart: always
+    ports:
+      - "3009:80"
+  webapp-zhaobiao:
+    image: zhaobiao:v1       # 确保这是你刚刚构建成功的镜像版
+    container_name: webapp-zhaobiao-test
+    restart: always
+    ports:
+      - "3006:80"
+  backend:
+    image: backend:v4
+    container_name: system-back-test
+    # restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DB_HOST=192.168.43.116 # 或者服务器IP host.docker.internal 172.23.109.63 2FX5pxcTwRaTmai6
+      - DB_USER=root
+      - DB_PASSWORD=123321
+      - DB_NAME=agszzs
+      - DB_PORT=3306
+
+
+  # 前端主应用
+  frontend:
+    image: system-frontend:v8
+    container_name: system-frontend-test
+    restart: always
+    ports:
+      - "5173:80" # 将容器的80映射到服务器的5173
+    environment:
+      - BACKEND_URL=http://backend:3000  #这里记得修改为服务器IP
+    

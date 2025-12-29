@@ -13,6 +13,8 @@ import {
   ReportGenPage,
   DwgSearchPage,
   ProjectSummaryPage,
+  BiddocToolPage,
+  DocDiffPage,
   // KeyanToolPage
 } from '../pages/tools';
 
@@ -69,6 +71,14 @@ export const router = createBrowserRouter([
       {
         path: 'tool/project_summary',
         element: <ProjectSummaryPage />
+      },
+      {
+        path: 'tool/biddoc-tool',
+        element: <BiddocToolPage />
+      },
+      {
+        path: 'tool/doc_diff',
+        element: <DocDiffPage />
       },
       // {
       //   path: 'tool/keyan-tool',

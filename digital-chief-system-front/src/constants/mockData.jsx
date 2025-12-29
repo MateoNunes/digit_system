@@ -6,7 +6,8 @@ import {
   FileText, 
   Activity, 
   FileSearch,
-  Sparkles
+  Sparkles,
+  FileBox
 } from 'lucide-react';
 // 1. 用户角色定义
 export const MOCK_USERS = [
@@ -23,6 +24,17 @@ export const MOCK_LOGS = [
   { id: 3, user: '赵工', action: '生成汇报PPT', resource: '项目A初步设计汇报', time: '09:05:33', status: 'warning', ip: '192.168.1.105' },
   { id: 4, user: '张工', action: '下载可研报告', resource: '可研分析_v2.docx', time: '08:45:22', status: 'success', ip: '192.168.1.102' },
   { id: 5, user: '系统', action: '自动备份', resource: '全量数据库', time: '02:00:00', status: 'success', ip: 'localhost' },
+];
+
+// 3. 图表数据
+export const CHART_DATA = [
+  { name: '周一', '调用次数': 400, '知识库新增': 240 },
+  { name: '周二', '调用次数': 300, '知识库新增': 139 },
+  { name: '周三', '调用次数': 200, '知识库新增': 180 },
+  { name: '周四', '调用次数': 278, '知识库新增': 190 },
+  { name: '周五', '调用次数': 189, '知识库新增': 120 },
+  { name: '周六', '调用次数': 239, '知识库新增': 130 },
+  { name: '周日', '调用次数': 349, '知识库新增': 210 },
 ];
 
 // 通用助手定义
@@ -71,6 +83,17 @@ export const AGENT_TOOLS = [
     url: 'http://localhost:3004'
   },
   {
+    id: 'doc_diff',
+    title: '专业资料比对',
+    description: '上传两个文档，自动识别差异内容并生成报告。',
+    category: '总结归档',
+    icon: <FileSearch className="w-6 h-6 text-red-500" />,
+    color: 'bg-red-50',
+    welcome: '文档差异分析已启动。请上传两个文档，我将识别并展示差异内容。',
+    adminConfigType: 'prompt_only',
+    url: 'http://localhost:3009'
+  },
+  {
     id: 'doc_format',
     title: '资料智能排版',
     description: '多专业资料汇总，自动语法检查、生成目录与标准格式。',
@@ -111,6 +134,17 @@ export const AGENT_TOOLS = [
     adminConfigType: 'prompt_only'
   },
   // {
+  //   id: 'biddoc-tool',
+  //   title: '招标文件剖析',
+  //   description: '深度分析招标文件内容，提取关键条款并进行风险评估。',
+  //   category: '项目策划',
+  //   icon: <FileBox className="w-6 h-6 text-amber-500" />,
+  //   color: 'bg-amber-50',
+  //   welcome: '招标文件剖析工具已就绪。请上传招标文件，我将为您分析其中的关键条款和潜在风险。',
+  //   adminConfigType: 'prompt_only',
+  //   url: 'http://localhost:3006'
+  // },
+  // {
   //   id: 'keyan-tool',
   //   title: '可研概算参考',
   //   description: '上传参考文档，进行可研概算分析。',
@@ -121,15 +155,4 @@ export const AGENT_TOOLS = [
   //   adminConfigType: 'prompt_only',
   //   url: 'http://localhost:3003'
   // },
-];
-
-// 4. 管理端图表数据
-export const CHART_DATA = [
-  { name: '周一', 调用次数: 4000, 知识库新增: 240 },
-  { name: '周二', 调用次数: 3000, 知识库新增: 139 },
-  { name: '周三', 调用次数: 2000, 知识库新增: 980 },
-  { name: '周四', 调用次数: 2780, 知识库新增: 390 },
-  { name: '周五', 调用次数: 1890, 知识库新增: 480 },
-  { name: '周六', 调用次数: 2390, 知识库新增: 380 },
-  { name: '周日', 调用次数: 3490, 知识库新增: 430 },
 ];
